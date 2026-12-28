@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+# Source resume, kept private because it has a phone number.
+Rithwik_Resume_2026.pdf
+website-starter.zip
+# Notes that stay on this computer.
+new-site-prompt.md

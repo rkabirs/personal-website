@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { formatDate, getWriting } from '../../lib/content';
+import { url } from '../../lib/url';
+
+const writing = await getWriting();
+const groups = [
+  { id: 'essays', label: 'Essays', kind: 'essay' },
+  { id: 'articles', label: 'Articles', kind: 'article' },
+].map((group) => ({ ...group, entries: writing.filter(({ data }) => data.kind === group.kind) }));
+---
+<Layout title="Writing" description="Essays, articles and poems by Rithwik Shivnani.">
+  <h1 class="title">Writing</h1>
+  <div class="entries">
+    <div class="entry">
+      <p>Hilbert is said to have remarked of a student who left mathematics for poetry: “For a mathematician, he did not have enough imagination. But he has become a poet and now he is fine.” I have kept both, to be safe.</p>
+    </div>
+  </div>
+  {groups.map(({ id, label, entries }) => (
+    <section id={id}>
+      <hr>
+      <h2>{label}</h2>
+      <div class="entries">
+        {entries.map(({ data }) => (
+          <article class="entry">
+            <div class="line"><h3><a href={data.link}>{data.title}</a></h3><span class="when">{formatDate(data.date)}</span></div>
+            <p class="role">{data.venue}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+  <section id="poems">
+    <hr>
+    <h2>Poems</h2>
+    <p class="poem">We don’t talk about time,<br>only pass it around the table like sugar packets,<br>measured in half-spoons.</p>
+    <p class="from-poem grey">From my poem “Old friends”</p>
+  </section>
+  <p><a href={url('rss.xml')}>RSS feed</a></p>
+</Layout>

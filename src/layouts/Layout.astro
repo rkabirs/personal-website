@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  /** Page name. Leave out on the home page. */
+  title?: string;
+  description: string;
+  /** Starting choice of the "You are" box, on the home page only. */
+  who?: string;
+  noindex?: boolean;
+}
+const { title, description, who, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | Rithwik Shivnani` : 'Rithwik Shivnani';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pages = [
+  { label: 'Home', href: url() },
+  { label: 'Research', href: url('research/') },
+  { label: 'Work', href: url('work/') },
+  { label: 'Writing', href: url('writing/') },
+  { label: 'CV', href: url('cv/') },
+];
+const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<link rel="alternate" type="application/rss+xml" title="Rithwik Shivnani: Writing" href={url('rss.xml')}>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="left">
+  <nav aria-label="Main">
+    {pages.map(({ label, href }) =>
+      href === Astro.url.pathname ? <b aria-current="page">{label}</b> : <a href={href}>{label}</a>,
+    )}
+  </nav>
+  <p class="contact"><a href="mailto:rithwikks@berkeley.edu">rithwikks@berkeley.edu</a><br><a href="mailto:rkabirs@gmail.com">rkabirs@gmail.com</a><br><a href="https://www.linkedin.com/in/rithwik-shivnani-036632267/">LinkedIn</a></p>
+</header>
+<main class="right" id="main" data-who={who}>
+  <div class="sheet">
+    <slot />
+    <hr>
+    <footer>{title && 'Rithwik Shivnani. '}Berkeley, California. Last updated {updated}.</footer>
+  </div>
+</main>
+<slot name="end" />
+</body>
+</html>

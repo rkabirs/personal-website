@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { getWork } from '../lib/content';
+
+const work = await Promise.all((await getWork()).map(async (entry) => ({ ...entry, ...(await render(entry)) })));
+---
+<Layout title="Work" description="Research and other work by Rithwik Shivnani, who studies math and data science at UC Berkeley.">
+  <h1 class="title">Work</h1>
+  <div class="entries">
+    {work.map(({ id, data, Content }) => (
+      <article class="entry" id={id}>
+        <div class="line"><h2>{data.title}</h2><span class="when">{data.when}</span></div>
+        <p class="role">{data.role}. {data.location}.</p>
+        <Content />
+      </article>
+    ))}
+  </div>
+</Layout>

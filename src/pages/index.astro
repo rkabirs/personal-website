@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/url';
+---
+<Layout description="Rithwik Shivnani studies math and data science at Berkeley and works on AI safety. He also writes essays and poems." who="new">
+  <script is:inline slot="head">document.documentElement.classList.add('js')</script>
+    <div class="intro">Hi, I’m <h1>Rithwik Shivnani</h1>. I study math and data science at Berkeley and work on AI safety. I also write essays and poems.</div>
+    <div class="who"><label>You are <select aria-label="Who you are" autocomplete="off">
+          <option value="new">new here</option>
+          <option value="hurry">in a hurry</option>
+          <option value="recruiter">a recruiter</option>
+          <option value="res">a researcher</option>
+          <option value="plain">not a math person</option>
+          <option value="read">here for the writing</option>
+          <option value="fam">related to me</option>
+          <option value="ai">an AI</option>
+        </select>.</label></div>
+    <p class="hello" aria-live="polite">Welcome. If you tell me who you are, I’ll rearrange the page for you.</p>
+    <div id="sections">
+      <section id="research">
+        <hr>
+        <h2>Research</h2>
+        <div class="list">
+        <article class="item">
+          <div class="line"><h3><a href={url('research/#multilingual-transformers')}>Controlling representation sharing in multilingual transformers</a></h3><span class="venue">ICLR 2027</span></div>
+          <p class="usual">We train small transformers on modular arithmetic in several languages and look at what the languages share inside the model. With Bin Yu’s group at Berkeley.</p>
+          <p class="more">We train small transformers on modular arithmetic in several languages and look at what the languages share inside the model. Two languages can share a representation and still compute the answer separately. We changed the training so they share circuits too, and built a Fourier-based test to check that it worked. The models generalize better across languages as a result. With Bin Yu’s group at Berkeley.</p>
+          <p class="plain">If an AI learns to add in two languages, does it learn once or twice? We look inside small models to find out, and we found a way to train them so the languages share more of the work.</p>
+        </article>
+        <article class="item">
+          <div class="line"><h3><a href={url('research/#medical-retrieval')}>Where medical image retrieval fails</a></h3></div>
+          <p class="usual">Some systems write chest X-ray reports by looking up similar images. I track down the errors this causes and work on reducing them. With the Abbasi Lab at UCSF.</p>
+          <p class="more">Some systems write a chest X-ray report by first looking up similar images, and they often use a vision-language model like CLIP to decide what counts as similar. If CLIP misses a difference between two X-rays, so does the system. I track down these errors and work on reducing them. With the Abbasi Lab at UCSF.</p>
+          <p class="plain">Some AI systems write a report for a chest X-ray by finding similar ones first, and reading their reports. Sometimes the criteria used to judge if two images are “similar” or not, can be problematic. I look for those mistakes and try to fix them.</p>
+        </article>
+        </div>
+      </section>
+      <section id="work">
+        <hr>
+        <h2>Work</h2>
+        <div class="list">
+        <article class="item">
+          <div class="line"><h3><a href={url('work/#yu-group')}>Yu Group, UC Berkeley</a></h3><span class="when">May 2026 to present</span></div>
+          <p class="usual">Undergraduate researcher. I study how transformers represent what they learn.</p>
+          <p class="plain">Undergraduate researcher. I try to work out what’s going on inside language models.</p>
+        </article>
+        <article class="item">
+          <div class="line"><h3><a href={url('work/#abbasi-lab')}>Abbasi Lab, UCSF</a></h3><span class="when">January to September 2026</span></div>
+          <p class="usual">Undergraduate researcher. I worked on multimodal models in a medical setting.</p>
+          <p class="plain">Undergraduate researcher. I worked on medical AI that handles both images and text, mostly by finding out what it gets wrong.</p>
+        </article>
+        <article class="item">
+          <div class="line"><h3><a href={url('work/#emergence-ai')}>Emergence AI</a></h3><span class="when">May to August 2026</span></div>
+          <p class="usual">Intern. I designed ShellWall, a library that uses formal proof in Lean 4 to check an AI agent’s commands before they run.</p>
+          <p class="plain">Intern. I designed a tool that checks what an AI is about to do on a computer before it does it.</p>
+        </article>
+        <article class="item">
+          <div class="line"><h3><a href={url('work/#admittedly')}>Admittedly.ai</a></h3><span class="when">August 2025 to May 2026</span></div>
+          <p class="usual">Co-founder. College counseling with AI.</p>
+          <p class="plain">Co-founder. It’s a website that helps students apply to college.</p>
+        </article>
+        <article class="item">
+          <div class="line"><h3><a href={url('work/#neurotech')}>Neurotech@Berkeley</a></h3><span class="when">January 2025 to May 2026</span></div>
+          <p class="usual">MoodHat, a pipeline that processes EEG in real time, and articles for MIND magazine.</p>
+          <p class="plain">I worked on software that reads brain signals in real time, and wrote articles for MIND magazine.</p>
+        </article>
+        </div>
+      </section>
+      <section id="writing">
+        <hr>
+        <h2>Writing</h2>
+        <div id="writing-body">
+          <div id="prose">
+            <p class="quote full">Hilbert is said to have remarked of a student who left mathematics for poetry: “For a mathematician, he did not have enough imagination. But he has become a poet and now he is fine.” I have kept both, to be safe.</p>
+            <div class="list essays">
+          <article class="item"><div class="line"><h3><a href="https://bpr.studentorg.berkeley.edu/2025/04/12/crime-and-no-punishment-the-death-of-the-political-scandal/">Crime and No Punishment: The Death of the Political Scandal</a></h3><span class="when">2025</span></div></article>
+          <article class="item"><div class="line"><h3><a href="https://bpr.studentorg.berkeley.edu/2024/12/05/we-laughed-into-the-void-and-it-laughed-back-understanding-gen-z-humor/">We Laughed Into the Void—And it Laughed Back: Understanding Gen Z Humor</a></h3><span class="when">2024</span></div></article>
+          <article class="item"><div class="line"><h3><a href="https://bpr.studentorg.berkeley.edu/2024/11/01/why-your-block-party-is-just-you-your-cat-and-a-bag-of-chips/">Why Your Block Party is Just You, Your Cat, and a Bag of Chips</a></h3><span class="when">2024</span></div></article>
+            </div>
+            <p class="from grey full">From the Berkeley Political Review, where I edited the opinion section.</p>
+          </div>
+          <div id="poem" class="full">
+            <p class="poem">We don’t talk about time,<br>only pass it around the table like sugar packets,<br>measured in half-spoons.</p>
+            <p class="from-poem grey">From my poem “Old friends”</p>
+          </div>
+        </div>
+        <p class="all"><a href={url('writing/')}>All writing</a></p>
+      </section>
+    </div>
+  <script is:inline slot="end" define:vars={{ cv: url('cv/') }}>
+// Each option: the line under the box, then the order of the sections.
+// What else changes (short, plain or longer descriptions) is in the CSS, keyed on data-who.
+const OPTIONS = {
+  new: ['Welcome. If you tell me who you are, I’ll rearrange the page for you.', 'research work writing'],
+  hurry: ['Here’s the short version.', 'research work writing'],
+  recruiter: [`I’ve put my work first. <a href="${cv}">Here’s my CV.</a>`, 'work research writing'],
+  res: ['The papers are first, with some extra detail. I’m always happy to talk about them.', 'research work writing'],
+  plain: ['No problem. I’ve rewritten the research and the jobs without the jargon.', 'research work writing'],
+  read: ['Me too, some days. I’ve left the jobs out.', 'writing research work'],
+  fam: ['Hi! I’m eating well, I promise. The jobs are first, and I’ve explained what they are.', 'work writing research'],
+  ai: ['Hi. I spend a lot of my time trying to work out what you’re thinking.', 'research work writing'],
+};
+const $ = (s) => document.querySelector(s);
+const box = $('.who select');
+function show() {
+  const [hello, order] = OPTIONS[box.value];
+  $('#main').dataset.who = box.value;
+  $('.hello').innerHTML = hello;
+  // Move the real elements, so reading order and tab order match what you see.
+  $('#sections').append(...order.split(' ').map((id) => document.getElementById(id)));
+  const poemFirst = box.value === 'read';
+  $('#writing-body').append(...(poemFirst ? [$('#poem'), $('#prose')] : [$('#prose'), $('#poem')]));
+}
+box.addEventListener('change', show);
+// The back button can bring back an old choice, so match the page to the box.
+addEventListener('pageshow', () => { if (box.value !== $('#main').dataset.who) show(); });
+  </script>
+</Layout>
+
+<style is:global>
+/* ---- home page only ---- */
+.intro{font-size:28px;line-height:1.34;text-wrap:pretty}
+.intro h1{display:inline;font-size:inherit;font-weight:700}
+.who{display:none;margin-top:30px;font-size:22px;line-height:1.5}
+.js .who{display:block}
+.who select{font:inherit;color:#0000EE;background:#fff;border:1px solid #000;border-radius:0;padding:1px 6px;max-width:100%;cursor:pointer}
+.hello{display:none;margin-top:7px;font-size:20px;line-height:1.4}
+.js .hello{display:block}
+.quote{margin-bottom:22px;max-width:700px;text-wrap:pretty}
+.essays{gap:8px;margin-bottom:0}
+#prose,#poem{display:flow-root}
+.from{margin:8px 0 24px}
+.all{margin-top:14px}
+.more,.plain{display:none}
+[data-who=hurry] :is(.usual,.full,#poem){display:none}
+[data-who=hurry] .list{gap:8px;margin-bottom:-10px}
+[data-who=hurry] .essays{margin-bottom:8px}
+[data-who=res] #research .usual{display:none}
+[data-who=res] #research .more{display:block}
+:is([data-who=plain],[data-who=fam]) .usual{display:none}
+:is([data-who=plain],[data-who=fam]) .plain{display:block}
+[data-who=read] #work{display:none}
+
+@media (max-width:860px){
+.intro{font-size:23px}
+.hello{min-height:2.8em}
+}
+</style>

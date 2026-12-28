@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { getResearch } from '../lib/content';
+
+const all = await Promise.all((await getResearch()).map(async (entry) => ({ ...entry, ...(await render(entry)) })));
+const papers = all.filter(({ data }) => data.kind === 'paper');
+const working = all.filter(({ data }) => data.kind === 'working paper');
+---
+<Layout title="Research" description="Papers by Rithwik Shivnani on what transformers share across languages and where medical image retrieval fails.">
+  <h1 class="title">Research</h1>
+  <div class="entries">
+    {papers.map(({ id, data, Content }) => (
+      <article class="entry" id={id}>
+        <div class="line"><h2>{data.title}</h2>{data.venue && <span class="venue">{data.venue}</span>}</div>
+        <Content />
+      </article>
+    ))}
+  </div>
+  <hr>
+  <h2>Working papers</h2>
+  <div class="entries">
+    {working.map(({ id, data }) => (
+      <article class="entry" id={id}>
+        <div class="line"><h3>{data.title}</h3><span class="when">{data.year}</span></div>
+      </article>
+    ))}
+  </div>
+</Layout>
