@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { formatDate, getResearch, getWork, getWriting } from '../lib/content';
-import { url } from '../lib/url';
 
 const work = await getWork();
 const research = await getResearch();
@@ -9,7 +8,6 @@ const writing = await getWriting();
 ---
 <Layout title="CV" description="CV of Rithwik Shivnani, who studies math and data science at UC Berkeley and works on AI safety.">
   <h1 class="title">Rithwik Shivnani</h1>
-  <p><a href={url('rithwik-shivnani-cv.pdf')}>Download as PDF</a></p>
 
   <hr>
   <h2>Education</h2>
