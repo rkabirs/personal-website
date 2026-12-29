@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { url } from '../lib/url';
+import visualCss from '../visual/visual.css?raw';
 
 interface Props {
   /** Page name. Leave out on the home page. */
@@ -9,8 +10,10 @@ interface Props {
   /** Starting choice of the "You are" box, on the home page only. */
   who?: string;
   noindex?: boolean;
+  /** Which file in src/visual/pages is this page's visual version. */
+  visual: 'home' | 'research' | 'work' | 'writing' | 'cv' | '404';
 }
-const { title, description, who, noindex = false } = Astro.props;
+const { title, description, who, noindex = false, visual } = Astro.props;
 const fullTitle = title ? `${title} | Rithwik Shivnani` : 'Rithwik Shivnani';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pages = [
@@ -21,11 +24,14 @@ const pages = [
   { label: 'CV', href: url('cv/') },
 ];
 const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const visualPages = import.meta.glob<string>('../visual/pages/*.html', { query: '?raw', import: 'default', eager: true });
+const visualHtml = visualPages[`../visual/pages/${visual}.html`].replace('%UPDATED%', updated);
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script is:inline>try{if(localStorage.getItem('look')==='visual')document.documentElement.classList.add('visual')}catch{}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
@@ -34,10 +40,16 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
+<meta property="og:image" content="https://rithwikshivnani.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rithwik Shivnani. Math, data science and AI safety at Berkeley. Also essays and poems.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Rithwik Shivnani: Writing" href={url('rss.xml')}>
 <slot name="head" />
 </head>
 <body>
+<div id="plain-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="left">
   <nav aria-label="Main">
@@ -51,9 +63,13 @@ const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month:
   <div class="sheet">
     <slot />
     <hr>
-    <footer>{title && 'Rithwik Shivnani. '}Berkeley, California. Last updated {updated}.</footer>
+    <footer>{title && 'Rithwik Shivnani. '}Berkeley, California. Last updated {updated}.{!title && <><br>The design of this site is a homage to the home pages professors and young founders made for themselves in the 1990s.</>}</footer>
   </div>
 </main>
+</div>
+<div id="visual-page"></div>
+<template id="visual-template" set:html={`<style>${visualCss}</style>${visualHtml}`}></template>
 <slot name="end" />
+<script>import '../visual/visual.js';</script>
 </body>
 </html>

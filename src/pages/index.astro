@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/url';
 ---
-<Layout description="Rithwik Shivnani studies math and data science at Berkeley and works on AI safety. He also writes essays and poems." who="new">
+<Layout description="Rithwik Shivnani studies math and data science at Berkeley and works on AI safety. He also writes essays and poems." who="new" visual="home">
   <script is:inline slot="head">document.documentElement.classList.add('js')</script>
     <div class="intro">Hi, I’m <h1>Rithwik Shivnani</h1>. I study math and data science at Berkeley and work on AI safety. I also write essays and poems.</div>
     <div class="who"><label>You are <select aria-label="Who you are" autocomplete="off">
@@ -13,6 +13,7 @@ import { url } from '../lib/url';
           <option value="plain">not a math person</option>
           <option value="fam">related to me</option>
           <option value="ai">an AI</option>
+          <option value="vis">a visual person</option>
         </select>.</label></div>
     <p class="hello" aria-live="polite">Welcome. If you tell me who you are, I’ll rearrange the page for you.</p>
     <div id="sections">
@@ -28,9 +29,9 @@ import { url } from '../lib/url';
         </article>
         <article class="item">
           <div class="line"><h3><a href={url('research/#medical-retrieval')}>Where medical image retrieval fails</a></h3></div>
-          <p class="usual">Some systems write chest X-ray reports by looking up similar images. I track down the errors this causes and work on reducing them. With the Abbasi Lab at UCSF.</p>
-          <p class="more">Some systems write a chest X-ray report by first looking up similar images, and they often use a vision-language model like CLIP to decide what counts as similar. If CLIP misses a difference between two X-rays, so does the system. I track down these errors and work on reducing them. With the Abbasi Lab at UCSF.</p>
-          <p class="plain">Some AI systems write a report for a chest X-ray by finding similar ones first, and reading their reports. Sometimes the criteria used to judge if two images are “similar” or not, can be problematic. I look for those mistakes and try to fix them.</p>
+          <p class="usual">Some systems write chest X-ray reports by looking up similar images. I tracked down the errors this causes and worked on reducing them. With the Abbasi Lab at UCSF.</p>
+          <p class="more">Some systems write a chest X-ray report by first looking up similar images, and they often use a vision-language model like CLIP to decide what counts as similar. If CLIP misses a difference between two X-rays, so does the system. I tracked down these errors and worked on reducing them. With the Abbasi Lab at UCSF.</p>
+          <p class="plain">Some AI systems write a chest X-ray report by finding similar X-rays and reading their reports. Sometimes the ones they pick aren’t similar in the ways that matter. I looked for those mistakes and tried to fix them.</p>
         </article>
         </div>
       </section>
@@ -123,7 +124,7 @@ addEventListener('pageshow', () => { if (box.value !== $('#main').dataset.who) s
 .hello{display:none;margin-top:7px;font-size:20px;line-height:1.4}
 .js .hello{display:block}
 .quote{margin-bottom:22px;max-width:700px;text-wrap:pretty}
-.essays{gap:8px;margin-bottom:0}
+.list.essays{gap:8px;margin-bottom:0}
 #prose,#poem{display:flow-root}
 .from{margin:8px 0 24px}
 .all{margin-top:14px}

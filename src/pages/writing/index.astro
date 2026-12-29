@@ -9,7 +9,7 @@ const groups = [
   { id: 'articles', label: 'Articles', kind: 'article' },
 ].map((group) => ({ ...group, entries: writing.filter(({ data }) => data.kind === group.kind) }));
 ---
-<Layout title="Writing" description="Essays, articles and poems by Rithwik Shivnani.">
+<Layout title="Writing" visual="writing" description="Essays, articles and poems by Rithwik Shivnani.">
   <h1 class="title">Writing</h1>
   <div class="entries">
     <div class="entry">

@@ -46,3 +46,7 @@ footer{font-size:17px;color:#595959}
 .right{margin-left:0;padding:22px 20px 44px}
 .line{flex-direction:column;align-items:stretch;gap:0}
 }
+
+/* ---- the visual version (src/visual) ---- */
+@font-face{font-family:'Archivo';src:url('/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.visual #plain-page,html:not(.visual) #visual-page{display:none}

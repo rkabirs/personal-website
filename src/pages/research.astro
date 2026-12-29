@@ -7,7 +7,7 @@ const all = await Promise.all((await getResearch()).map(async (entry) => ({ ...e
 const papers = all.filter(({ data }) => data.kind === 'paper');
 const working = all.filter(({ data }) => data.kind === 'working paper');
 ---
-<Layout title="Research" description="Papers by Rithwik Shivnani on what transformers share across languages and where medical image retrieval fails.">
+<Layout title="Research" visual="research" description="Papers by Rithwik Shivnani on what transformers share across languages and where medical image retrieval fails.">
   <h1 class="title">Research</h1>
   <div class="entries">
     {papers.map(({ id, data, Content }) => (
